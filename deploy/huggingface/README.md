@@ -22,5 +22,7 @@ Every visitor gets a private demo group with 12 members and their balances.
 * **Want to speak?** Hold the mic (or Space) and say "BolBahi, meeting shuru karo".
   Works best in Chrome or Edge. Press **?** for lines to say or tap.
 
+Demo video: https://youtu.be/jvCi0WryXkY
+
 Code: https://github.com/creative-coder-2006/bolbahi (runs with `docker compose up`, no keys).
 This Space runs the repository's own Dockerfile with `BOLBAHI_SANDBOX=1`.
