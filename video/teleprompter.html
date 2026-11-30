@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BolBahi read-along teleprompter</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #12142B; }
+  body { font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif; color: #fff; }
+  #root { position: relative; width: 1280px; height: 720px; padding: 26px 48px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; font-size: 18px; color: #A9ACD6; }
+  .top b { color: #fff; }
+  .clock { font-variant-numeric: tabular-nums; font-weight: 700; color: #F4A300; font-size: 22px; }
+  .prog { height: 6px; background: #262A55; border-radius: 4px; margin-top: 10px; overflow: hidden; }
+  .prog > div { height: 100%; background: #F4A300; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; margin-top: 44px; padding: 10px 20px; border-radius: 999px; font-weight: 800; font-size: 20px; letter-spacing: .8px; }
+  .b-N { background: #2E3192; color: #DADBFF; border: 2px solid #8C8FE8; }
+  .b-C { background: #F4A300; color: #231400; }
+  .b-A, .b-S { background: #2A2D47; color: #B8BAD0; border: 2px dashed #555A80; }
+  .stage { margin-top: 26px; min-height: 300px; }
+  .line { line-height: 1.32; font-weight: 700; }
+  .line.N { font-size: 50px; }
+  .line.C { font-size: 64px; }
+  .w { display: inline-block; padding: 0 6px; margin: 2px 1px; border-radius: 12px; }
+  .done { color: rgba(255,255,255,.38); }
+  .up { color: rgba(255,255,255,.92); }
+  .now { background: #F4A300; color: #1A1000; }
+  .ready .w { color: rgba(255,255,255,.55); }
+  .meaning { margin-top: 18px; font-size: 24px; color: #C9CBEA; }
+  .reply { font-size: 40px; line-height: 1.45; color: #E6E7F5; font-weight: 600; }
+  .silent { font-size: 30px; color: #B8BAD0; margin-bottom: 16px; font-weight: 700; }
+  .bar { height: 12px; border-radius: 8px; background: #262A55; margin-top: 26px; overflow: hidden; width: 70%; }
+  .bar > div { height: 100%; }
+  .getready { font-size: 22px; font-weight: 800; color: #F4A300; margin-bottom: 14px; letter-spacing: 1px; }
+  .next { position: absolute; left: 48px; right: 48px; bottom: 74px; font-size: 22px; color: #8E91BD; }
+  .next b { color: #C9CBEA; }
+  .legend { position: absolute; left: 48px; right: 48px; bottom: 26px; display: flex; gap: 26px; font-size: 16px; color: #8E91BD; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+  .lg-N::before { background: #8C8FE8; } .lg-C::before { background: #F4A300; } .lg-A::before { background: #555A80; }
+  .lead { text-align: center; padding-top: 70px; }
+  .lead h1 { font-size: 44px; margin: 0 0 10px; }
+  .lead p { font-size: 24px; color: #C9CBEA; margin: 6px 0; }
+  .count { font-size: 170px; font-weight: 900; color: #F4A300; margin-top: 24px; line-height: 1; }
+  .clap { display: inline-block; margin-top: 24px; font-size: 120px; font-weight: 900; color: #12142B; background: #F4A300; padding: 10px 60px; border-radius: 30px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const TL = __TIMELINE__;
+const LEAD = 8.0;          // seconds of countdown before final-video time 0
+const CLAP_AT = -1.0;      // final-video time of the clap
+const SCENES = [];
+for (const it of TL.items) if (!SCENES.includes(it.scene)) SCENES.push(it.scene);
+const spoken = TL.items.filter(i => i.kind === 'N' || i.kind === 'C');
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmt = t => { t = Math.max(0, t); const m = Math.floor(t / 60); return `${m}:${(t - m * 60).toFixed(1).padStart(4, '0')}`; };
+const BADGE = {
+  N: '🗣️ YOU NARRATE · English',
+  C: '🎙️ YOU SPEAK TO THE APP · Hindi',
+  A: '🔇 STAY SILENT · BolBahi is replying',
+  S: '🔇 STAY SILENT',
+};
+
+function words(it, t, ready) {
+  return it.words.map(w => {
+    const cls = ready ? 'up' : (t >= w.t1 ? 'done' : (t >= w.t0 ? 'now' : 'up'));
+    return `<span class="w ${cls}">${esc(w.w)}</span>`;
+  }).join(' ');
+}
+
+function render(T) {
+  const root = document.getElementById('root');
+  const t = T - LEAD;
+  if (t < 0) {
+    const toClap = CLAP_AT - t;
+    let big;
+    if (toClap > 0.0) big = `<div class="count">${Math.ceil(toClap)}</div>`;
+    else if (toClap > -0.6) big = `<div class="clap">CLAP!</div>`;
+    else big = `<div class="count" style="font-size:60px;color:#C9CBEA">Get ready to read…</div>`;
+    root.innerHTML = `<div class="lead">
+      <h1>BolBahi demo · read-along</h1>
+      <p>1. Start your voice recorder <b>before</b> pressing play.</p>
+      <p>2. <b>Clap once, loudly</b> when the number hits zero.</p>
+      <p>3. Say each word as it lights up in gold. Stay silent on grey screens.</p>
+      ${big}</div>`;
+    return;
+  }
+  const end = TL.duration;
+  if (t >= end) {
+    root.innerHTML = `<div class="lead"><h1>Done. Thank you!</h1>
+      <p>Stop recording and send the audio file as it is.</p>
+      <p>Didn't like a line? Re-record the whole take; partial takes are hard to sync.</p></div>`;
+    return;
+  }
+  let cur = TL.items.find(i => t >= i.start && t < i.end);
+  const nextSpoken = spoken.find(i => i.start > t + (cur && (cur.kind === 'N' || cur.kind === 'C') ? 0.01 : -1e9) && i !== cur && i.start >= (cur ? cur.end - 1e-6 : t));
+  const scene = cur ? cur.scene : (nextSpoken ? nextSpoken.scene : SCENES[SCENES.length - 1]);
+  const sIdx = SCENES.indexOf(scene) + 1;
+  let badgeKind, stage;
+  if (cur && (cur.kind === 'N' || cur.kind === 'C')) {
+    badgeKind = cur.kind;
+    stage = `<div class="line ${cur.kind}">${words(cur, t, false)}</div>` +
+      (cur.kind === 'C' && cur.meaning ? `<div class="meaning">means: ${esc(cur.meaning)}</div>` : '');
+  } else if (cur && (cur.kind === 'A' || cur.kind === 'S')) {
+    badgeKind = cur.kind;
+    const p = (t - cur.start) / (cur.end - cur.start);
+    stage = (cur.kind === 'A' ? `<div class="silent">BolBahi says:</div><div class="reply">${esc(cur.text)}</div>`
+                              : `<div class="reply">${esc(cur.text)}</div>`) +
+      `<div class="bar"><div style="width:${(100 * (1 - p)).toFixed(1)}%;background:#555A80"></div></div>`;
+  } else {
+    // a short gap: show the next spoken line, greyed, with a get-ready bar
+    const nx = spoken.find(i => i.start >= t);
+    badgeKind = nx ? nx.kind : 'S';
+    const left = nx ? nx.start - t : 0;
+    stage = nx ? `<div class="getready">GET READY…</div><div class="line ${nx.kind} ready">${words(nx, t, true)}</div>
+      <div class="bar"><div style="width:${Math.max(0, Math.min(100, 100 * left / 0.8)).toFixed(1)}%;background:#F4A300"></div></div>` : '';
+  }
+  const after = spoken.find(i => i.start >= (cur ? cur.end : t) && !(cur && i === cur) &&
+    !(badgeKind !== 'A' && badgeKind !== 'S' && !cur && i.start - t < 1.0 && i === spoken.find(j => j.start >= t)));
+  const nextHtml = after ? `<b>Next${after.kind === 'C' ? ' (Hindi, to the app)' : ''}:</b> ${esc(after.text)}  ·  in ${Math.max(0, after.start - t).toFixed(1)}s` : '';
+  root.innerHTML = `
+    <div class="top"><span>Scene <b>${sIdx} / ${SCENES.length}</b> · ${esc(scene)}</span><span class="clock">${fmt(t)} / ${fmt(end)}</span></div>
+    <div class="prog"><div style="width:${(100 * t / end).toFixed(2)}%"></div></div>
+    <div class="badge b-${badgeKind}">${BADGE[badgeKind]}</div>
+    <div class="stage">${stage}</div>
+    <div class="next">${nextHtml}</div>
+    <div class="legend"><span class="lg-N">Blue: you narrate (English)</span><span class="lg-C">Gold: you speak to the app (Hindi)</span><span class="lg-A">Grey: stay silent</span></div>`;
+}
+window.render = render;
+window.TOTAL = LEAD + TL.duration + 4;
+render(0);
+</script>
+</body>
+</html>

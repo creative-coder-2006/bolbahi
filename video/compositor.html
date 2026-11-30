@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+  body { font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif; color: #fff;
+    background: radial-gradient(1400px 900px at 70% -10%, #2B2F7A 0%, #171A44 45%, #0D0F2A 100%); }
+  #stage { position: absolute; inset: 0; }
+  .fade { position: absolute; inset: 0; background: #0D0F2A; pointer-events: none; }
+
+  /* app view */
+  .browser { position: absolute; left: 64px; top: 56px; width: 1360px; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.45); background: #fff; }
+  .chrome { height: 46px; background: #ECEAF4; display: flex; align-items: center; gap: 10px; padding: 0 16px; }
+  .dot { width: 13px; height: 13px; border-radius: 50%; }
+  .url { margin-left: 18px; flex: 1; height: 30px; border-radius: 15px; background: #fff; color: #2B2D42;
+    display: flex; align-items: center; padding: 0 16px; font-size: 17px; font-weight: 600; }
+  .url .lock { color: #1F8A4C; margin-right: 8px; }
+  .shot { width: 1360px; height: 765px; overflow: hidden; position: relative; background: #F7F3EC; }
+  .shot img { width: 1360px; height: 765px; display: block; transform-origin: 50% 40%; }
+  .fastbadge { position: absolute; right: 18px; top: 16px; background: #C8372D; color: #fff; font-weight: 800;
+    padding: 6px 14px; border-radius: 10px; font-size: 20px; }
+  .side { position: absolute; left: 1460px; top: 56px; width: 400px; }
+  .chip { display: inline-block; padding: 7px 14px; border-radius: 999px; background: rgba(244,163,0,.16);
+    color: #F4A300; font-weight: 800; font-size: 16px; letter-spacing: 1.4px; }
+  .sub { color: #A9ACD6; font-size: 18px; margin-top: 10px; }
+  .callout { margin-top: 34px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    border-left: 6px solid #F4A300; border-radius: 16px; padding: 22px 24px; }
+  .callout h3 { margin: 0 0 10px; font-size: 32px; color: #F4A300; line-height: 1.15; }
+  .callout p { margin: 0; font-size: 25px; line-height: 1.4; color: #EDEEFF; }
+  .presenter { position: absolute; left: 1560px; top: 585px; width: 210px; text-align: center; }
+  .avatar { position: relative; width: 210px; height: 210px; }
+  .avatar img { width: 210px; height: 210px; border-radius: 50%; object-fit: cover; object-position: 50% 30%;
+    border: 5px solid #fff; position: relative; z-index: 2; }
+  .ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%);
+    border: 6px solid #F4A300; z-index: 1; }
+  .orb { position: relative; z-index: 2; box-sizing: border-box; border-radius: 50%; border: 5px solid #fff;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 34% 28%, #FFD978 0%, #F4A300 55%, #B87400 100%);
+    box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+  .pname { margin-top: 12px; font-weight: 800; font-size: 24px; }
+  .prole { color: #A9ACD6; font-size: 17px; }
+
+  /* captions */
+  .cap { position: absolute; left: 64px; right: 60px; top: 892px; height: 150px; display: flex; gap: 18px; align-items: flex-start; }
+  .role { flex: none; margin-top: 8px; padding: 8px 14px; border-radius: 12px; font-weight: 800; font-size: 19px; white-space: nowrap; }
+  .r-presenter { background: #F4A300; color: #231400; }
+  .r-app { background: #5B5FD6; color: #fff; }
+  .r-note { background: #C8372D; color: #fff; }
+  .lines { flex: 1; min-width: 0; }
+  .l1 { font-size: 38px; font-weight: 700; line-height: 1.25; }
+  .l2 { font-size: 25px; color: #B9BCE2; margin-top: 6px; line-height: 1.3; }
+  .w { color: rgba(255,255,255,.55); }
+  .w.done { color: #fff; }
+  .w.now { color: #F4A300; }
+  .cap.full { top: 880px; left: 160px; right: 160px; justify-content: center; text-align: center; }
+  .cap.full .lines { flex: none; max-width: 1500px; }
+
+  /* full scenes */
+  .center { position: absolute; left: 0; right: 0; text-align: center; }
+  .bigavatar { position: absolute; }
+  .bigavatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 7px solid #fff; position: relative; z-index: 2; }
+  .title { font-size: 104px; font-weight: 900; letter-spacing: -1px; }
+  .title span { color: #F4A300; }
+  .tag { font-size: 34px; color: #C9CBEA; margin-top: 8px; }
+  .stats { position: absolute; left: 160px; right: 160px; top: 250px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+  .stat { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 24px; padding: 40px 34px; }
+  .stat .n { font-size: 68px; font-weight: 900; color: #F4A300; line-height: 1; white-space: nowrap; }
+  .stat .t { font-size: 30px; margin-top: 16px; color: #EDEEFF; line-height: 1.35; }
+  .kicker { font-size: 22px; font-weight: 800; letter-spacing: 3px; color: #F4A300; text-transform: uppercase; }
+  .steps { position: absolute; left: 140px; top: 150px; width: 1050px; }
+  .steps h2 { font-size: 64px; margin: 10px 0 30px; }
+  .steps ol { margin: 0; padding-left: 0; list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; font-size: 32px; line-height: 1.4; margin-bottom: 22px; display: flex; gap: 20px; }
+  .steps li::before { content: counter(s); flex: none; width: 52px; height: 52px; border-radius: 50%; background: #F4A300;
+    color: #231400; font-weight: 900; display: grid; place-items: center; font-size: 26px; margin-top: -2px; }
+  .steps b { color: #F4A300; }
+  .qr { position: absolute; left: 1290px; top: 170px; width: 470px; text-align: center; }
+  .qr img { width: 420px; height: 420px; background: #fff; padding: 18px; border-radius: 24px; }
+  .qr .u { margin-top: 18px; font-size: 26px; font-weight: 800; word-break: break-all; }
+  .qr .s { color: #A9ACD6; font-size: 21px; margin-top: 6px; }
+  .pills { margin-top: 30px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .pill { padding: 12px 22px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 25px; font-weight: 700; }
+  .links { margin-top: 30px; font-size: 28px; color: #EDEEFF; }
+  .links b { color: #F4A300; }
+  .fine { position: absolute; bottom: 30px; left: 0; right: 0; text-align: center; color: #8E91BD; font-size: 19px; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const D = __DATA__;
+const P = D.plan;
+const FPS = 25;
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+const host = (P.live_url || 'http://localhost:8090').replace(/^https?:\/\//, '');
+const pad = n => String(n).padStart(6, '0');
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const ease = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+
+// the narrator: a voice orb (mic glyph) whose ring pulses with the audio; no face
+function orb(size) {
+  const ic = Math.round(size * 0.44);
+  return `<div class="orb" style="width:${size}px;height:${size}px"><svg width="${ic}" height="${ic}" viewBox="0 0 24 24" fill="none" stroke="#231400" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="#231400"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="17" x2="12" y2="21.5"/><line x1="8.5" y1="21.5" x2="15.5" y2="21.5"/></svg></div>`;
+}
+
+function ring(t, size) {
+  const e = D.env[Math.floor(t * FPS)] || 0;
+  const s = size + 14 + e * 44;
+  return `<div class="ring" style="width:${s}px;height:${s}px;opacity:${(0.25 + e * 0.75).toFixed(2)}"></div>`;
+}
+
+function karaoke(cap, tr) {
+  const t = tr - (cap.lead || 0);
+  return cap.words.map(w => `<span class="w ${t >= w.t1 ? 'done' : t >= w.t0 ? 'now' : ''}">${esc(w.w)}</span>`).join(' ');
+}
+
+function caption(seg, t, full) {
+  const c = seg.cap; const tr = t - seg.start;
+  let role, l1, l2 = '';
+  if (c.who === 'presenter' && c.words) { role = `<div class="role r-presenter">🎙 ${esc(D.name)}</div>`; l1 = karaoke(c, tr); }
+  else if (c.who === 'presenter') { role = `<div class="role r-presenter">🎙 ${esc(D.name)} to the app</div>`; l1 = esc(c.roman); l2 = esc(c.en); }
+  else if (c.who === 'app') { role = `<div class="role r-app">🔊 BolBahi</div>`; l1 = esc(c.hi); l2 = esc(c.en); }
+  else { role = `<div class="role r-note">⏩</div>`; l1 = esc(c.text); }
+  if (full) role = '';
+  return `<div class="cap ${full ? 'full' : ''}">${role}<div class="lines"><div class="l1">${l1}</div>${l2 ? `<div class="l2">${l2}</div>` : ''}</div></div>`;
+}
+
+const img = new Image();
+let lastSrc = '';
+async function frameFor(seg, t) {
+  const k = (t - seg.start) / Math.max(0.001, seg.end - seg.start);
+  const st = seg.src[0] + (seg.src[1] - seg.src[0]) * k;
+  const idx = clamp(Math.round(st * FPS) + 1, 1, P.n_frames);
+  const src = `rec/frames/${pad(idx)}.jpg`;
+  if (src !== lastSrc) { img.src = src; lastSrc = src; await img.decode().catch(() => {}); }
+  return src;
+}
+
+function appView(seg, t, src) {
+  const k = (t - seg.start) / Math.max(0.001, seg.end - seg.start);
+  const zoom = seg.zoom ? (1 + 0.035 * ease(k)) : 1;
+  const path = seg.url_path || '/';
+  const [h3, p] = seg.callout || ['', ''];
+  return `
+  <div class="browser">
+    <div class="chrome"><span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span>
+      <div class="url"><span class="lock">🔒</span>${esc(host)}${esc(path === '/' ? '' : path)}</div></div>
+    <div class="shot"><img src="${src}" style="transform:scale(${zoom})">${seg.fast ? '<div class="fastbadge">⏩ 4× speed</div>' : ''}</div>
+  </div>
+  <div class="side">
+    <div class="chip">LIVE DEMO</div>
+    <div class="sub">Real app · real Sarvam speech recognition</div>
+    ${h3 ? `<div class="callout"><h3>${esc(h3)}</h3><p>${esc(p)}</p></div>` : ''}
+  </div>
+  <div class="presenter"><div class="avatar">${ring(t, 210)}${orb(210)}</div>
+    <div class="pname">${esc(D.name)}</div><div class="prole">Builder, BolBahi</div></div>
+  ${caption(seg, t, false)}`;
+}
+
+function fullView(seg, t) {
+  const tr = t - seg.start;
+  let body = '';
+  if (seg.scene === 'hook') {
+    const a = ease(tr / 0.8);
+    body = `<div class="bigavatar" style="left:810px;top:${150 + 20 * (1 - a)}px;width:300px;height:300px;opacity:${a}">${ring(t, 300)}${orb(300)}</div>
+      <div class="center" style="top:500px;opacity:${ease((tr - 0.5) / 0.8)}"><div class="title">BolBahi <span>बोलबही</span></div>
+      <div class="tag">The self-help group ledger you speak to, and that speaks back</div></div>`;
+  } else if (seg.scene === 'problem') {
+    const span = seg.end - seg.start;
+    body = `<div class="center" style="top:120px"><div class="kicker">The problem</div></div><div class="stats">` +
+      D.stats.map((s, i) => { const a = ease((tr - 0.3 - i * span * 0.26) / 0.5);
+        return `<div class="stat" style="opacity:${a};transform:translateY(${30 * (1 - a)}px)"><div class="n">${esc(s[0])}</div><div class="t">${esc(s[1])}</div></div>`; }).join('') + `</div>`;
+  } else if (seg.scene === 'intro') {
+    const a = ease(tr / 0.7);
+    body = `<div class="bigavatar" style="left:230px;top:210px;width:440px;height:440px;opacity:${a}">${ring(t, 440)}${orb(440)}</div>
+      <div style="position:absolute;left:780px;top:250px;width:1000px;opacity:${ease((tr - 0.3) / 0.7)}">
+        <div class="kicker">Builder</div><div style="font-size:110px;font-weight:900;line-height:1.05">${esc(D.name)}</div>
+        <div style="font-size:40px;color:#C9CBEA;margin-top:18px;line-height:1.35">Built <b style="color:#F4A300">BolBahi</b> for the Scaler × Wispr Flow hackathon<br>India Runs on Voice · Livelihoods and small business</div></div>`;
+  } else if (seg.scene === 'try') {
+    body = `<div class="steps"><div class="kicker">Judges: test it yourself</div><h2>Try BolBahi in 30 seconds</h2><ol>
+      <li><span>Open <b>${esc(host)}</b> in Chrome or Edge (or scan the QR code)</span></li>
+      <li><span>Allow the microphone</span></li>
+      <li><span>Hold the mic button (or the Space bar) and say <b>“BolBahi, meeting shuru karo”</b></span></li>
+      <li><span>No microphone? Press <b>?</b> and tap any example line</span></li>
+      <li><span>Every visitor gets a private demo group. Or run it: <b>docker compose up</b></span></li></ol></div>
+      <div class="qr"><img src="qr.png"><div class="u">${esc(host)}</div><div class="s">${D.github ? 'Code: ' + esc(D.github) : 'Code link in the description'}</div></div>`;
+  } else if (seg.scene === 'close') {
+    const a = ease(tr / 0.7);
+    body = `<div class="bigavatar" style="left:850px;top:90px;width:220px;height:220px;opacity:${a}">${ring(t, 220)}${orb(220)}</div>
+      <div class="center" style="top:340px;opacity:${ease((tr - 0.2) / 0.7)}"><div class="title">BolBahi <span>बोलबही</span></div>
+      <div class="tag">The meeting is already spoken. Now it counts.</div>
+      <div class="pills"><span class="pill">94 automated tests</span><span class="pill">No AI in the money path</span><span class="pill">Append-only, hash-chained ledger</span><span class="pill">Sarvam saaras + bulbul</span></div>
+      <div class="links">Try it: <b>${esc(host)}</b>${D.github ? ` · Code: <b>${esc(D.github)}</b>` : ''}</div></div>
+      <div class="fine">Narration is an AI voice (Sarvam Bulbul v3) reading the builder's script · the app run is real, recorded live on the link above; only pauses were cut</div>`;
+  }
+  return body + caption(seg, t, true);
+}
+
+window.render = async function (t) {
+  const seg = P.segments.find(s => t >= s.start && t < s.end) || P.segments[P.segments.length - 1];
+  let html;
+  if (seg.kind === 'app') { const src = await frameFor(seg, t); html = appView(seg, t, src); }
+  else html = fullView(seg, t);
+  // short fade at the edges of full-screen scenes and at the very start/end
+  const i = P.segments.indexOf(seg), prev = P.segments[i - 1], next = P.segments[i + 1];
+  let f = 0;
+  if (t < 0.4) f = 1 - t / 0.4;
+  if (P.duration - t < 0.6) f = 1 - (P.duration - t) / 0.6;
+  if (prev && prev.kind !== seg.kind && t - seg.start < 0.25) f = Math.max(f, 1 - (t - seg.start) / 0.25);
+  if (next && next.kind !== seg.kind && seg.end - t < 0.25) f = Math.max(f, 1 - (seg.end - t) / 0.25);
+  document.getElementById('stage').innerHTML = html + (f > 0 ? `<div class="fade" style="opacity:${f.toFixed(3)}"></div>` : '');
+  await Promise.all([...document.querySelectorAll('#stage img')].map(im => im.decode().catch(() => {})));
+};
+
+(async () => {
+  for (const s of ['presenter.jpg', 'qr.png']) { const im = new Image(); im.src = s; await im.decode().catch(() => {}); }
+  window.ready = true;
+})();
+</script>
+</body>
+</html>

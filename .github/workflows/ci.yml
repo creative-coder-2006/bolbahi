@@ -1,0 +1,28 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - name: web app JavaScript parses
+        run: for f in web/js/*.js; do node --input-type=module --check < "$f"; done
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker compose up (no .env, no keys)
+        run: docker compose up -d --build
+      - name: main screen answers
+        run: |
+          for i in $(seq 1 30); do curl -sf localhost:8080/api/health && break; sleep 1; done
+          curl -sf localhost:8080/ | grep -q "BolBahi"
+          curl -sf localhost:8080/api/state | grep -q "Durga Mahila Samooh"
+      - name: tests inside the image
+        run: docker compose exec -T bolbahi pytest -q
+      - if: always()
+        run: docker compose logs && docker compose down -v

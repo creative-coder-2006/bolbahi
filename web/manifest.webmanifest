@@ -1,0 +1,10 @@
+{
+  "name": "BolBahi: SHG ledger you speak to",
+  "short_name": "BolBahi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F3EC",
+  "theme_color": "#2E3192",
+  "lang": "hi",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

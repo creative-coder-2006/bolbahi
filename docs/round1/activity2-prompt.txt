@@ -1,0 +1,42 @@
+Build BolBahi, a mobile-first PWA where a women's self-help group (SHG) keeps its savings-and-loan ledger by speaking during its weekly meeting, and each member hears her own balance by phone.
+
+Your users and their languages:
+1. Rural SHG women, about 12 per group, aged 20 to 60; many cannot read. Roles: Leader, Treasurer (holds the one shared phone), Members.
+2. They speak Hindi, Bhojpuri and Hinglish with rural UP and Bihar accents. Amounts come as Hindi number words: dedh sau = 150, dhai hazaar = 2,500, paune do sau = 175. Interest is said as "do rupaye saikda" (2% a month).
+3. Seed data: "Durga Mahila Samooh, Sitapur", 12 members, Rs 100 savings per meeting, 2% monthly interest, two Sunitas: #3 (wife of Ramesh), #8 (wife of Mohan).
+
+The voice flow, step by step:
+A large hold-to-talk mic button sits at the bottom. Every money entry follows: hear, parse, read back, "haan", lock.
+1. Start: "BolBahi, meeting shuru karo." App: "Durga Mahila Samooh ki baithak shuru. Haazri boliye."
+2. Attendance: "Sunita, number teen, haazir." Ticks her card, then: "12 mein se 10 haazir."
+3. Savings: "Rekha, sau rupaye bachat." App: "Rekha, bachat, sau rupaye. Sahi hai?" "Haan" locks it with a chime.
+4. Bulk savings: "Sabne sau-sau jama kiye, Geeta ne pachaas." App: "Nau sadasya sau-sau, Geeta pachaas. Kul 950. Sahi hai?"
+5. Repayment: "Rekha ki kisht paanch sau." (Interest on her Rs 2,000 balance.) App: "Rekha, kisht 500: byaaj 40, mool 460. Baaki loan 1,540. Sahi hai?"
+6. New loan: "Meena ko do hazaar, das mahine, bachche ki fees." After rule checks: "Meena ko 2,000, das mahine, 2% byaaj. Koi aapatti ho to abhi boliye." Then a 10-second objection window: silence or "haan" approves; "aapatti" or "ruko" holds it.
+7. Correction: "Galti, Rekha ka sau nahi, do sau." Adds a reversal and a new entry, never edits, reads both back.
+8. Close: "Hisaab sunao." Speaks the totals, then: "Haath mein kitna cash hai?" The treasurer says her count. If it differs: "Hisaab 1,450, aapne 1,400 bataya. Dobara ginein?" "Meeting band karo" seals the meeting.
+9. Member phone screen (simulates a missed call and callback): she taps "Call BolBahi" and hears: "Sunita ji, aapki bachat 2,400. Loan baaki 1,500. Agli kisht 5 December ko."
+
+What the product says or shows back:
+1. Replies in the speaker's language (Hindi by default, Bhojpuri if detected), in short sentences, with amounts as words. Readback is always "[Name], [type], [amount]. Sahi hai?"
+2. Screen: one card per member with initial avatar, member number and large digits. Card colour: yellow pending, green locked, red disputed. Top bar: today's savings, repayments, loans out, cash in hand.
+3. Chime on lock, low buzz on error.
+
+Noise, accents, mixed languages and misheard input:
+1. Never guess money. Missing name or amount, or confidence below 0.85: ask only for that piece: "Kitne rupaye? Phir se boliye."
+2. Confusable numbers: saat/saath (7/60), satrah/sattar (17/70), pachchees/pachaas (25/50). If the top two guesses differ, ask "Saath ya sattar?" and show both as buttons.
+3. Names: phonetic fuzzy match (Suneeta = Sunita). Duplicates: "Kaun si Sunita, Ramesh ji wali ya Mohan ji wali?" Unknown: "Yeh naam samooh mein nahi hai."
+4. Mixed words map to one intent: bachat/jama/saving/deposit; kisht/EMI/wapsi; loan/karz/udhaar.
+5. Two voices or two names at once: split into separate entries, confirm each.
+6. Loud noise: "Bahut shor hai, phone paas laakar boliye."
+7. "Nahi" after a readback: "Kya galat hai, naam ya rakam?" Fix only that part.
+8. An amount over 5 times her usual: confirm twice.
+9. 8 seconds of silence: reprompt once, then wait.
+10. No internet: keep recording; offer tap-only cards with amount chips (50, 100, 200, 500); transcribe and confirm once online.
+
+Build details and guardrails:
+1. Speech: Web Speech API (hi-IN) behind an adapter swappable to Sarvam or Bhashini.
+2. An LLM only converts the transcript to JSON {intent, member_heard, amount, alternatives[], confidence}; it never calculates. A deterministic ledger engine does all maths and rules: a loan cannot exceed cash in hand or 3 times her savings, and a loan to the leader needs two other members' "haan".
+3. Data: Group, Member, Meeting, Loan, Entry. Entries are append-only and hash-chained (tamper-evident), each storing transcript, confidence and audio clip: replaying it settles any dispute.
+4. Offline-first: IndexedDB syncing to Postgres; each group is its own shard; a new language is a config file (number words, synonyms), not code. Export a LokOS-ready CSV.
+5. Safety: records money, never moves it; never asks for bank details or OTPs. Voice consent at enrolment; a member's phone hears only her own data; audio encrypted and stored in India (DPDP Act 2023).

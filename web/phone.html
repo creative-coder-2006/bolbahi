@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BolBahi · Member's phone</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="phone-page">
+  <header class="topbar">
+    <a class="brand" href="/" style="text-decoration:none;color:inherit">
+      <img src="icon.svg" alt="" class="brand-mark">
+      <div><div class="brand-name">बोलबही <span>BolBahi</span></div><div class="brand-sub">सदस्य का फ़ोन · Member's phone</div></div>
+    </a>
+    <div class="top-actions"><a class="icon-btn" href="/">← बैठक · Meeting</a></div>
+  </header>
+
+  <main class="phone-layout">
+    <section class="phone-copy">
+      <h1>किसी भी दिन, अपना हिसाब सुनिए।</h1>
+      <p class="lead">Any day, from any phone, a member who cannot read can hear her own savings and loan.</p>
+      <ol>
+        <li><b>She gives a missed call</b> to the group's BolBahi number. It costs her nothing.</li>
+        <li><b>BolBahi calls back</b> her <i>registered</i> number only, and speaks in Hindi.</li>
+        <li><b>She hears only her own data:</b> savings, loan left, next instalment date.</li>
+      </ol>
+      <p class="note">This screen simulates the call in the browser. In production the same callback runs on an IVR line (for example Exotel or Twilio) and works on a ₹1,000 feature phone with no internet.</p>
+    </section>
+
+    <section class="phone" aria-label="Phone simulator">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen" id="screen">
+          <div class="pstate" id="idle">
+            <div class="pcontact"><div class="pavatar">ब</div><div><b>BolBahi</b><small>1800-XXX-2626 · समूह हेल्पलाइन</small></div></div>
+            <label class="pfrom">किसका फ़ोन है? · Calling from
+              <select id="member"></select>
+            </label>
+            <button class="pcall" id="missed">📞 मिस्ड कॉल दें<small>Give a missed call</small></button>
+          </div>
+          <div class="pstate" id="ringing" hidden>
+            <div class="pring">📳</div>
+            <b>BolBahi</b><small>कॉल आ रही है… · Incoming call</small>
+            <button class="pcall" id="answer">उठाएँ · Answer</button>
+          </div>
+          <div class="pstate" id="oncall" hidden>
+            <div class="pavatar big">ब</div>
+            <b>BolBahi</b><small id="clock">00:00</small>
+            <div class="pwave"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="pcaption" id="captionHi"></div>
+            <div class="pcaption en" id="captionEn"></div>
+            <button class="pend" id="hangup">कॉल काटें · End</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/phone.js"></script>
+</body>
+</html>
