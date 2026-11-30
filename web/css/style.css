@@ -208,6 +208,7 @@ h2 span, h3 span, .brand-name span { color: var(--muted); font-weight: 500; font
 .sheet.small { width: min(520px, 94vw); }
 .sheet::backdrop { background: rgba(29, 26, 22, .45); backdrop-filter: blur(2px); }
 .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 18px 22px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--panel); z-index: 1; }
+.sheet-head > div { flex: 1; min-width: 0; }
 .sheet-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; max-width: 720px; }
 .verify { margin: 14px 22px 0; padding: 12px 16px; border-radius: 12px; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
 .verify.ok { background: var(--ok-bg); color: var(--ok); }

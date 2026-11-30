@@ -80,13 +80,16 @@
   ol.big { margin: 0; padding-left: 26px; }
   ol.big li { font-size: 17px; line-height: 1.45; margin-bottom: 12px; color: #2E2922; }
   ol.big li b { color: var(--brand); }
+  .four .card { padding: 13px 18px; }
+  .four .card h3 { font-size: 17px; margin-bottom: 4px; }
+  .four .card p { font-size: 14px; line-height: 1.42; }
   .srcs li { font-size: 13px; line-height: 1.45; margin-bottom: 4px; color: #3A342C; }
   .srcs a { color: var(--brand); text-decoration: none; }
 </style>
 </head>
 <body>
 
-<!-- 1 TITLE -->
+<!-- 1 -->
 <section class="slide dark">
   <p class="kicker">Scaler × Wispr Flow · India Runs on Voice · Round 2 · Track: Livelihoods and small business</p>
   <div style="display:flex;align-items:center;gap:22px;margin:56px 0 26px">
@@ -100,16 +103,34 @@
   <p class="lead" style="font-size:21px;max-width:980px">A voice-first savings-and-loan book for India's 10.13 crore women in self-help groups. Their meeting is already spoken. Now their books are too, and a woman who cannot read can check her own money.</p>
   <div style="margin-top:30px">
     <span class="pill" style="background:#F4A300;color:#2B1A00">Working prototype: one full meeting, end to end</span>
-    <span class="pill" style="background:rgba(255,255,255,.14);color:#fff">94 automated tests</span>
+    <span class="pill" style="background:rgba(255,255,255,.14);color:#fff">95 automated tests</span>
     <span class="pill" style="background:rgba(255,255,255,.14);color:#fff">Starts with docker compose up, no keys</span>
-    <div style="margin-top:18px;font-size:20px;color:#fff">Live demo: <b style="color:#F4A300">suryar999-bolbahi.hf.space</b></div>
+    <div style="margin-top:18px;font-size:20px;color:#fff;line-height:1.5">Live demo: <b style="color:#F4A300">https://suryar999-bolbahi.hf.space</b> (Start here → guided meeting, no microphone needed)<br>Code: <b style="color:#F4A300">the GitHub link in the submission form</b> · runs with <b>docker compose up</b>, no keys</div>
   </div>
-  <div class="foot"><span><b>BolBahi</b> · pitch deck · solo entry</span><span>November 2026 · 1 / 17</span></div>
+  <div class="foot"><span><b>BolBahi</b> · pitch deck · solo entry</span><span>November 2026 · 1 / 19</span></div>
 </section>
 
-<!-- 2 PROBLEM -->
+<!-- 2 -->
 <section class="slide">
-  <p class="kicker">The problem</p>
+  <p class="kicker">The four answers on one page</p>
+  <h1 style="font-size:32px">BolBahi in four answers</h1>
+  <div class="grid2 four" style="gap:12px;margin-top:8px">
+    <div class="card"><h3><span class="accent">1 ·</span> Problem and solution <span style="font-weight:500;color:#8A8276;font-size:13px">slides 3 to 9</span></h3>
+      <p><b>Who has the problem:</b> the 10.13 crore women in India's 94.4 lakh self-help groups. Every week they say their savings and loans out loud while one literate member writes the books. Many cannot read the register, and broken books block bank credit (one study: only 15% of SHGs had complete, accurate records).<br><b>How BolBahi solves it:</b> one shared phone listens to the meeting in Hindi, writes each entry, reads it back and locks it only when the group says "haan". Each entry keeps the words spoken, a voice receipt and a hash chain; any member can give a missed call to hear her own balance.</p></div>
+    <div class="card"><h3><span class="accent">2 ·</span> Who it is for, and how many <span style="font-weight:500;color:#8A8276;font-size:13px">slides 10 to 12</span></h3>
+      <p><b>Users:</b> the member who cannot read (she hears and checks her own money), the treasurer or bookkeeper holding the phone (she speaks instead of writing for 12 people), and the federation, State Mission and bank (they get books they can trust).<br><b>How many:</b> 10.13 crore members in 94.4 lakh groups across India; 19.39 lakh groups in our Uttar Pradesh and Bihar beachhead; a target of 1 lakh groups in three years. Groups pay about ₹50 a month, a market of ₹566 crore a year.</p></div>
+    <div class="card"><h3><span class="accent">3 ·</span> What it depends on, and if it gets costly or stops <span style="font-weight:500;color:#8A8276;font-size:13px">slides 13 to 15</span></h3>
+      <p><b>Depends on:</b> speech only: the browser's free Web Speech by default, and Sarvam AI (saaras:v3, bulbul:v3) when a key is set, about ₹6 to ₹35 per group a month. No language model: parsing, dialog and money maths are our own code on a small CPU server. Later: telephony (Exotel or Plivo) and LokOS export.<br><b>If it gets costly or stops:</b> a daily rupee cap and cached replies limit spend; on any Sarvam failure the app switches to free browser speech; with no keys at all it still runs. The ledger never depends on a vendor.</p></div>
+    <div class="card"><h3><span class="accent">4 ·</span> Launch plan <span style="font-weight:500;color:#8A8276;font-size:13px">slides 16 to 18</span></h3>
+      <p><b>First users:</b> 10 groups in one block of Sitapur, Uttar Pradesh, through a Cluster Level Federation or NGO partner (Dec 2026 to Jan 2027).<br><b>Then:</b> a six-month pilot, 100 BolBahi groups against 100 paper groups, measuring read-back accuracy, cash-count matches and balance checks.<br><b>Grow:</b> through the federations that already run the groups: a district in 2027, State Missions in Uttar Pradesh and Bihar in 2028, banks as a second payer, new languages as lexicon files.</p></div>
+  </div>
+  <p style="margin-top:10px;font-size:14px;color:#3A342C"><b class="brandc">Try it:</b> https://suryar999-bolbahi.hf.space (Start here, then Watch a guided meeting) · <b class="brandc">Code:</b> the GitHub link in the submission form (docker compose up, no keys) · 95 automated tests</p>
+  <div class="foot"><span><b>BolBahi</b> · the four answers</span><span>2 / 19</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">1 · Problem and solution · the problem</p>
   <h1>Every week the money is spoken out loud. The books are written by one person.</h1>
   <div class="grid2" style="grid-template-columns:1.05fr 1fr;gap:26px;margin-top:22px">
     <div>
@@ -122,36 +143,12 @@
       <div class="card"><h3>3. Disputes break groups</h3><p>When an entry is wrong there is no record of who said what. It becomes one woman's word against another's.</p></div>
     </div>
   </div>
-  <div class="foot"><span><b>BolBahi</b> · the problem</span><span>2 / 17</span></div>
+  <div class="foot"><span><b>BolBahi</b> · the problem</span><span>3 / 19</span></div>
 </section>
 
-<!-- 3 WHO -->
+<!-- 4 -->
 <section class="slide">
-  <p class="kicker">Who has it, where and how often</p>
-  <h1>10 crore women. 94 lakh groups. Every week or fortnight.</h1>
-  <div class="grid4" style="margin-top:20px">
-    <div class="card"><div class="num">10.13 cr</div><p class="cap">SHG members in 94.4 lakh groups under DAY-NRLM, Nov 2026</p></div>
-    <div class="card"><div class="num">25–49 cr</div><p class="cap">meetings a year: 94.4 lakh groups meeting weekly or fortnightly</p></div>
-    <div class="card"><div class="num">₹2.08 L cr</div><p class="cap">bank loans to 55.57 lakh SHGs in FY25: about ₹3.75 lakh per linked group</p></div>
-    <div class="card"><div class="num">1.74%</div><p class="cap">NPA on SHG bank loans in FY25. The women repay; the books are the bottleneck.</p></div>
-  </div>
-  <div class="grid3" style="margin-top:16px;grid-template-columns:1fr 1fr 1.25fr">
-    <div class="card"><div class="num s">62–65%</div><p class="cap">female literacy in rural Rajasthan, MP and Bihar (74.6% nationally, PLFS 2023-24). Roughly 1 in 3 women in these groups cannot read the register.</p></div>
-    <div class="card"><div class="num s">4 in 10</div><p class="cap">rural women aged 15–49 have never used the internet (NFHS-6: 58.6% have). A text app does not reach them.</p></div>
-    <div class="card" style="background:#ECEBFA;border-color:#C9C7F0">
-      <h3 class="brandc">Three people, one product</h3>
-      <p><b>The member</b> who cannot read the register: hears and checks her money.<br>
-      <b>The treasurer or bookkeeper</b> holding the one shared phone: speaks instead of writing for 12 people.<br>
-      <b>The federation, State Mission and bank</b>: get books they can trust.</p>
-    </div>
-  </div>
-  <p class="src" style="margin-top:12px">Sources: DAY-NRLM via PIB/YourStory (Nov 2026); Lok Sabha reply on SHG credit (Aug 2025); Sa-Dhan Bharat Microfinance Report 2025 (NABARD data); PLFS 2023-24; NFHS-6. Per-group and meetings figures are our calculations.</p>
-  <div class="foot"><span><b>BolBahi</b> · users</span><span>3 / 17</span></div>
-</section>
-
-<!-- 4 WHY VOICE -->
-<section class="slide">
-  <p class="kicker">Why voice comes first</p>
+  <p class="kicker">1 · Problem and solution · why voice comes first</p>
   <h1>Voice is not a feature on top. It is how the meeting already works.</h1>
   <div class="grid2" style="grid-template-columns:1.35fr 1fr;gap:28px;margin-top:20px">
     <ol class="big">
@@ -171,12 +168,12 @@
       </div>
     </div>
   </div>
-  <div class="foot"><span><b>BolBahi</b> · why voice</span><span>4 / 17</span></div>
+  <div class="foot"><span><b>BolBahi</b> · why voice</span><span>4 / 19</span></div>
 </section>
 
-<!-- 5 SOLUTION -->
+<!-- 5 -->
 <section class="slide">
-  <p class="kicker">The product</p>
+  <p class="kicker">1 · Problem and solution · the solution</p>
   <h1>Hear, understand, read back, "haan", lock.</h1>
   <p class="lead">One shared phone in the meeting. Every money entry goes through the same five steps, so nothing reaches the books until the group has heard it and agreed.</p>
   <div class="flow" style="margin-top:22px">
@@ -194,12 +191,12 @@
     <div class="box hl"><b>In the meeting</b>Attendance, savings (one member or everyone at once), loan instalments with the interest split, new loans with a 10-second objection window, corrections, a blind cash count and a seal at the end.</div>
     <div class="box gold"><b>Between meetings</b>A member gives a missed call. BolBahi calls her registered number back and says only her own savings, loan left and next instalment date, in Hindi.</div>
   </div>
-  <div class="foot"><span><b>BolBahi</b> · solution</span><span>5 / 17</span></div>
+  <div class="foot"><span><b>BolBahi</b> · solution</span><span>5 / 19</span></div>
 </section>
 
-<!-- 6 CORE FLOW -->
+<!-- 6 -->
 <section class="slide">
-  <p class="kicker">The working prototype: one meeting, end to end</p>
+  <p class="kicker">1 · Problem and solution · the working prototype, one meeting end to end</p>
   <h1 style="font-size:34px">What people say, and what BolBahi says back</h1>
   <table style="margin-top:12px">
     <tr><th style="width:4%">#</th><th style="width:40%">Someone in the circle says</th><th>BolBahi says or does</th></tr>
@@ -215,12 +212,12 @@
     <tr><td>10</td><td class="say">"Meeting band karo"</td><td>The day's ledger is sealed with a code from the hash chain.</td></tr>
   </table>
   <p class="src" style="margin-top:8px;font-size:12.5px">This exact conversation runs as an automated test (tests/test_dialog.py, test_full_meeting). Demo group: Durga Mahila Samooh, Sitapur, 12 members, opening balances migrated from the paper register.</p>
-  <div class="foot"><span><b>BolBahi</b> · core flow</span><span>6 / 17</span></div>
+  <div class="foot"><span><b>BolBahi</b> · core flow</span><span>6 / 19</span></div>
 </section>
 
-<!-- 7 FAILURE HANDLING -->
+<!-- 7 -->
 <section class="slide">
-  <p class="kicker">When things go wrong</p>
+  <p class="kicker">1 · Problem and solution · when things go wrong</p>
   <h1 style="font-size:34px">Built for noisy rooms, rural accents and mixed languages</h1>
   <table style="margin-top:12px">
     <tr><th style="width:30%">Situation</th><th>What BolBahi does (each case has an automated test)</th></tr>
@@ -235,12 +232,12 @@
     <tr><td class="k">Two names in one sentence</td><td>Splits them into separate entries and confirms each one.</td></tr>
     <tr><td class="k">No microphone or unsupported browser</td><td>Typing and tap-to-answer buttons keep the meeting going.</td></tr>
   </table>
-  <div class="foot"><span><b>BolBahi</b> · failure handling</span><span>7 / 17</span></div>
+  <div class="foot"><span><b>BolBahi</b> · failure handling</span><span>7 / 19</span></div>
 </section>
 
-<!-- 8 TRUST -->
+<!-- 8 -->
 <section class="slide">
-  <p class="kicker">Safe, trustworthy, private</p>
+  <p class="kicker">1 · Problem and solution · safe, trustworthy, private</p>
   <h1 style="font-size:36px">Designed so that nobody, including the AI, can quietly change the books</h1>
   <div class="grid3" style="margin-top:18px">
     <div class="card"><h3 class="brandc">Safe</h3><ul>
@@ -260,48 +257,21 @@
       <li><b>Production:</b> data stored in India, encrypted at rest, handled under the DPDP Act 2023.</li></ul></div>
   </div>
   <div class="box green" style="margin-top:14px"><b>Demonstrated in the prototype</b>We edited one amount directly in the database file. The ledger's Verify check flagged exactly that entry as altered, while every entry before it stayed verified.</div>
-  <div class="foot"><span><b>BolBahi</b> · trust and safety</span><span>8 / 17</span></div>
+  <div class="foot"><span><b>BolBahi</b> · trust and safety</span><span>8 / 19</span></div>
 </section>
 
-<!-- 9 ARCHITECTURE -->
+<!-- 9 -->
 <section class="slide">
-  <p class="kicker">Architecture</p>
-  <h1 style="font-size:36px">No language model in the money path</h1>
-  <div style="display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr;gap:6px;align-items:stretch;margin-top:18px">
-    <div class="box hl"><b>Shared phone (web app)</b>Hold-to-talk mic. Speech-to-text: Sarvam saaras:v3 when a key is set, else the browser's Web Speech (hi-IN). Voice clip kept as the receipt. Read-back: Sarvam bulbul:v3 or the browser voice.</div>
-    <div class="arrow">→</div>
-    <div class="box"><b>Parser</b>Normalises Devanagari, Latin script and digits. Reads every Hindi number word, fractions and "sau-sau". Phonetic name matching. Finds the intent.</div>
-    <div class="arrow">→</div>
-    <div class="box"><b>Dialog state machine</b>13 states, one question at a time: read back, confirm, repair, choose, objection window, cash count.</div>
-    <div class="arrow">→</div>
-    <div class="box green"><b>Ledger engine</b>Deterministic rules and integer maths. Append-only SQLite, hash-chained, one chain per group.</div>
-  </div>
-  <div style="display:grid;grid-template-columns:1fr 26px 1fr 1.2fr;gap:6px;margin-top:12px;align-items:stretch">
-    <div class="box gold"><b>Member's phone (any phone)</b>Gives a missed call to the group's number.</div>
-    <div class="arrow">→</div>
-    <div class="box gold"><b>Callback</b>Speaks only her savings, loan left and next instalment date.</div>
-    <div class="box"><b>Speech adapters</b>Sarvam via the server when a key is set (verified); the browser's free speech otherwise. Bhashini fits the same interface.</div>
-  </div>
-  <div class="grid3" style="margin-top:16px">
-    <div class="card"><h3>Why deterministic</h3><p>Zero cost per entry, no invented amounts, runs on a small CPU server, and every decision can be explained and tested.</p></div>
-    <div class="card"><h3>Stack</h3><p>Python 3.12, FastAPI, SQLite, a plain-JavaScript progressive web app, Docker Compose, GitHub Actions CI.</p></div>
-    <div class="card"><h3>Scales by design</h3><p>Groups never share state, so they shard cleanly. A new language is a lexicon of number words, synonyms and names, not new code.</p></div>
-  </div>
-  <div class="foot"><span><b>BolBahi</b> · architecture</span><span>9 / 17</span></div>
-</section>
-
-<!-- 10 BUILT VS NEXT -->
-<section class="slide">
-  <p class="kicker">Honest scope</p>
+  <p class="kicker">1 · Problem and solution · honest scope</p>
   <h1 style="font-size:36px">What works today, and what is simulated or next</h1>
   <div class="grid2" style="margin-top:18px;gap:22px">
     <div class="card">
       <p><span class="tag ok">Working in the prototype</span></p>
       <ul style="margin-top:10px">
         <li>A full meeting by voice: open, attendance, savings (single and bulk), instalments with the interest split, a loan with an objection window, corrections, blind cash count, seal.</li>
-        <li>Every failure case on slide 7, each covered by tests: <b>94 automated tests</b> passing, including Sarvam's real transcripts of the demo lines.</li>
+        <li>Every failure case on slide 7, each covered by tests: <b>95 automated tests</b> passing, including Sarvam's real transcripts of the demo lines.</li>
         <li><b>Sarvam verified:</b> a full 18-line meeting recognised end to end by saaras:v3 (about 1 second per line) and read back by bulbul:v3.</li>
-        <li><b>Public demo mode:</b> every visitor to the live link gets a private demo group.</li>
+        <li><b>Judge-friendly live link:</b> every visitor gets a private demo group with 12 members and their balances, and a <b>Start here</b> guide whose one-tap guided meeting plays all 18 steps with no microphone.</li>
         <li>Ledger view with hash verification, voice receipts and a tamper demo: <i>python -m bolbahi tamper</i>, then <i>verify</i>.</li>
         <li>Member phone screen with the missed-call callback, simulated in the browser.</li>
         <li>Starts with <i>docker compose up</i> with no .env file and no keys: browser speech, and Sarvam shows "key not set".</li>
@@ -318,12 +288,36 @@
       </ul>
     </div>
   </div>
-  <div class="foot"><span><b>BolBahi</b> · what is built</span><span>10 / 17</span></div>
+  <div class="foot"><span><b>BolBahi</b> · what is built</span><span>9 / 19</span></div>
 </section>
 
-<!-- 11 MARKET -->
+<!-- 10 -->
 <section class="slide">
-  <p class="kicker">Addressable market</p>
+  <p class="kicker">2 · Who it is for · who the users are and how many</p>
+  <h1>For 10 crore women in 94 lakh groups, meeting every week or fortnight</h1>
+  <div class="grid4" style="margin-top:20px">
+    <div class="card"><div class="num">10.13 cr</div><p class="cap">SHG members in 94.4 lakh groups under DAY-NRLM, Nov 2026</p></div>
+    <div class="card"><div class="num">25–49 cr</div><p class="cap">meetings a year: 94.4 lakh groups meeting weekly or fortnightly</p></div>
+    <div class="card"><div class="num">₹2.08 L cr</div><p class="cap">bank loans to 55.57 lakh SHGs in FY25: about ₹3.75 lakh per linked group</p></div>
+    <div class="card"><div class="num">1.74%</div><p class="cap">NPA on SHG bank loans in FY25. The women repay; the books are the bottleneck.</p></div>
+  </div>
+  <div class="grid3" style="margin-top:16px;grid-template-columns:1fr 1fr 1.25fr">
+    <div class="card"><div class="num s">62–65%</div><p class="cap">female literacy in rural Rajasthan, MP and Bihar (74.6% nationally, PLFS 2023-24). Roughly 1 in 3 women in these groups cannot read the register.</p></div>
+    <div class="card"><div class="num s">4 in 10</div><p class="cap">rural women aged 15–49 have never used the internet (NFHS-6: 58.6% have). A text app does not reach them.</p></div>
+    <div class="card" style="background:#ECEBFA;border-color:#C9C7F0">
+      <h3 class="brandc">Three people, one product</h3>
+      <p><b>The member</b> who cannot read the register: hears and checks her money.<br>
+      <b>The treasurer or bookkeeper</b> holding the one shared phone: speaks instead of writing for 12 people.<br>
+      <b>The federation, State Mission and bank</b>: get books they can trust.</p>
+    </div>
+  </div>
+  <p class="src" style="margin-top:12px">Sources: DAY-NRLM via PIB/YourStory (Nov 2026); Lok Sabha reply on SHG credit (Aug 2025); Sa-Dhan Bharat Microfinance Report 2025 (NABARD data); PLFS 2023-24; NFHS-6. Per-group and meetings figures are our calculations.</p>
+  <div class="foot"><span><b>BolBahi</b> · users</span><span>10 / 19</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <p class="kicker">2 · Who it is for · how many groups could pay</p>
   <h1 style="font-size:36px">Every SHG must keep books, and many already pay someone to</h1>
   <div class="tam" style="margin-top:18px">
     <div class="tamrow"><div class="lbl"><small>TAM</small>All India</div><p>94.4 lakh SHGs × ₹600 a year (₹50 a month per group)</p><div class="val">₹566 cr / yr</div></div>
@@ -336,12 +330,12 @@
     <div class="card"><div class="num s">10 cr</div><p class="cap">members on LokOS, the government's SHG system. BolBahi produces the same facts by voice, ready to export.</p></div>
   </div>
   <p class="src" style="margin-top:10px">State SHG counts: Lok Sabha reply on DAY-NRLM, Dec 2025 (formed up to Oct 2025). Bookkeeper cap: Tripura SRLM grading instructions. Price of ₹50 a month is our assumption, to be tested in the pilot.</p>
-  <div class="foot"><span><b>BolBahi</b> · market</span><span>11 / 17</span></div>
+  <div class="foot"><span><b>BolBahi</b> · market</span><span>11 / 19</span></div>
 </section>
 
-<!-- 12 BUSINESS MODEL -->
+<!-- 12 -->
 <section class="slide">
-  <p class="kicker">Business model and unit economics</p>
+  <p class="kicker">2 · Who it is for · who pays, and what it costs us</p>
   <h1 style="font-size:36px">Free for members. About ₹50 a month per group.</h1>
   <div class="grid2" style="grid-template-columns:1fr 1.1fr;gap:22px;margin-top:16px">
     <div class="card">
@@ -364,15 +358,42 @@
       <p class="cap" style="margin-top:10px">At ₹50 a month: the browser path costs almost nothing, Sarvam listening with the browser voice costs about ₹6, and all-Sarvam about ₹35 a month. Audio length and characters per meeting are our estimates; the pilot will measure them.</p>
     </div>
   </div>
-  <div class="foot"><span><b>BolBahi</b> · business model</span><span>12 / 17</span></div>
+  <div class="foot"><span><b>BolBahi</b> · business model</span><span>12 / 19</span></div>
 </section>
 
-<!-- 13 DEPENDENCIES -->
+<!-- 13 -->
 <section class="slide">
-  <p class="kicker">Third-party dependencies</p>
-  <h1 style="font-size:34px">What BolBahi depends on, what it costs, and what we do if it fails</h1>
+  <p class="kicker">3 · What it depends on · architecture</p>
+  <h1 style="font-size:36px">No language model in the money path</h1>
+  <div style="display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr;gap:6px;align-items:stretch;margin-top:18px">
+    <div class="box hl"><b>Shared phone (web app)</b>Hold-to-talk mic. Speech-to-text: Sarvam saaras:v3 when a key is set, else the browser's Web Speech (hi-IN). Voice clip kept as the receipt. Read-back: Sarvam bulbul:v3 or the browser voice.</div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Parser</b>Normalises Devanagari, Latin script and digits. Reads every Hindi number word, fractions and "sau-sau". Phonetic name matching. Finds the intent.</div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Dialog state machine</b>13 states, one question at a time: read back, confirm, repair, choose, objection window, cash count.</div>
+    <div class="arrow">→</div>
+    <div class="box green"><b>Ledger engine</b>Deterministic rules and integer maths. Append-only SQLite, hash-chained, one chain per group.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 26px 1fr 1.2fr;gap:6px;margin-top:12px;align-items:stretch">
+    <div class="box gold"><b>Member's phone (any phone)</b>Gives a missed call to the group's number.</div>
+    <div class="arrow">→</div>
+    <div class="box gold"><b>Callback</b>Speaks only her savings, loan left and next instalment date.</div>
+    <div class="box"><b>Speech adapters</b>Sarvam via the server when a key is set (verified); the browser's free speech otherwise. Bhashini fits the same interface.</div>
+  </div>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><h3>Why deterministic</h3><p>Zero cost per entry, no invented amounts, runs on a small CPU server, and every decision can be explained and tested.</p></div>
+    <div class="card"><h3>Stack</h3><p>Python 3.12, FastAPI, SQLite, a plain-JavaScript progressive web app, Docker Compose, GitHub Actions CI.</p></div>
+    <div class="card"><h3>Scales by design</h3><p>Groups never share state, so they shard cleanly. A new language is a lexicon of number words, synonyms and names, not new code.</p></div>
+  </div>
+  <div class="foot"><span><b>BolBahi</b> · architecture</span><span>13 / 19</span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <p class="kicker">3 · What it depends on · voice tools, AI models and services</p>
+  <h1 style="font-size:34px">What BolBahi depends on, what it costs, and what happens if it gets costly or stops</h1>
   <table style="margin-top:10px">
-    <tr><th style="width:20%">Dependency</th><th style="width:15%">Used for</th><th style="width:20%">Cost</th><th style="width:25%">Availability or cost risk</th><th>Fallback</th></tr>
+    <tr><th style="width:20%">Dependency</th><th style="width:15%">Used for</th><th style="width:20%">Cost</th><th style="width:25%">Risk: gets costly or stops working</th><th>What happens then</th></tr>
     <tr><td class="k">Browser speech recognition (Web Speech API, Chrome and Edge)</td><td>Default Hindi speech-to-text</td><td>Free</td><td>No SLA; audio is processed by the browser vendor's cloud; not in Firefox or Safari; weaker on Bhojpuri</td><td>Sarvam or Bhashini adapter; typing and buttons</td></tr>
     <tr><td class="k">Browser speech synthesis</td><td>Read-back</td><td>Free</td><td>Some devices have no Hindi voice</td><td>Sarvam Bulbul</td></tr>
     <tr><td class="k">Sarvam AI (saaras:v3 speech-to-text, bulbul:v3 voice)</td><td>Indian-accent speech; default when a key is set</td><td>₹30 per hour of audio; ₹30 per 10,000 characters; ₹1,000 free credits</td><td>Paid, single vendor; models retire: bulbul:v2 was retired during this build and a one-line config change fixed it</td><td>Model names in config; browser speech; Bhashini as a second provider</td></tr>
@@ -382,13 +403,30 @@
     <tr><td class="k">LokOS (DAY-NRLM)</td><td>Government record of SHGs</td><td>Free</td><td>API access needs ministry or State Mission approval</td><td>CSV export first, uploaded by the e-bookkeeper</td></tr>
   </table>
   <p class="src" style="margin-top:8px;font-size:12.5px">No large language model is used anywhere in the money path, which removes the largest per-call AI cost and the risk of an invented amount. Open-source parts (Python, FastAPI, SQLite) carry no licence cost.</p>
-  <div class="foot"><span><b>BolBahi</b> · dependencies and risks</span><span>13 / 17</span></div>
+  <div class="foot"><span><b>BolBahi</b> · dependencies and risks</span><span>14 / 19</span></div>
 </section>
 
-<!-- 14 GO TO MARKET -->
+<!-- 15 -->
 <section class="slide">
-  <p class="kicker">Go-to-market and launch plan</p>
-  <h1 style="font-size:36px">Launch through the federations that already run the groups</h1>
+  <p class="kicker">3 · What it depends on · if a provider gets costly or stops</p>
+  <h1 style="font-size:34px">Already in the prototype: what happens when a service gets costly or fails</h1>
+  <table style="margin-top:12px">
+    <tr><th style="width:24%">If this happens</th><th style="width:50%">What BolBahi does today (in the code, tested)</th><th>Effect on the meeting</th></tr>
+    <tr><td class="k">Sarvam gets costly, or the day's budget is spent</td><td>A daily rupee cap (SARVAM_DAILY_LIMIT_RUPEES). When it is reached the server says so and the app switches to the browser's free speech. Identical read-backs are cached, so repeat replies cost nothing.</td><td>The meeting continues; only the voice changes.</td></tr>
+    <tr><td class="k">Sarvam is down or the key is revoked</td><td>Any speech error switches the app to browser speech on the spot and asks for the same sentence again.</td><td>One sentence is repeated.</td></tr>
+    <tr><td class="k">No API key at all</td><td>The app starts with <i>docker compose up</i> and no .env. Sarvam shows "key not set"; browser speech is the default.</td><td>Every feature works except the Sarvam voice.</td></tr>
+    <tr><td class="k">A model is retired</td><td>It already happened: bulbul:v2 was retired during this build. Model names are configuration (SARVAM_STT_MODEL, SARVAM_TTS_MODEL), so the fix was one line.</td><td>None after the config change.</td></tr>
+    <tr><td class="k">No browser speech (Firefox, Safari, no Hindi voice)</td><td>Typing, tap-to-say example lines and answer buttons; with a key, Sarvam works in any browser.</td><td>Slower, still complete.</td></tr>
+    <tr><td class="k">Speech is misheard</td><td>Nothing is saved without a read-back and "haan". Confusable numbers (saat/saath) are asked again, and the blind cash count catches the rest.</td><td>A wrong amount is caught the same day.</td></tr>
+  </table>
+  <p class="lead" style="margin-top:14px;font-size:16.5px">The money path (parser, dialog, ledger) is our own deterministic code, with no language model. No vendor can change a balance, add a per-entry cost or take the books offline. Speech is the only paid dependency, it is optional, and it can be swapped (Bhashini fits the same adapter).</p>
+  <div class="foot"><span><b>BolBahi</b> · if a provider fails</span><span>15 / 19</span></div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <p class="kicker">4 · Launch plan · how we reach the first users and grow</p>
+  <h1 style="font-size:36px">First 10 groups through one federation, then a district, then states</h1>
   <div class="grid2" style="grid-template-columns:1.45fr 1fr;gap:24px;margin-top:12px">
     <div>
       <div class="phase"><div class="when">Dec 2026 – Jan 2027<span>Field test</span></div><p>10 groups in one block of Sitapur, Uttar Pradesh, with a Cluster Level Federation or NGO partner. Record real Awadhi and Bhojpuri speech and tune number words and names. Target: 95% of entries accepted on the first read-back.</p></div>
@@ -402,12 +440,12 @@
       <div class="card"><h3>Why groups say yes</h3><p>Books ready for the bank, fewer disputes, and every member able to check her own money.</p></div>
     </div>
   </div>
-  <div class="foot"><span><b>BolBahi</b> · go-to-market</span><span>14 / 17</span></div>
+  <div class="foot"><span><b>BolBahi</b> · go-to-market</span><span>16 / 19</span></div>
 </section>
 
-<!-- 15 METRICS + RISK -->
+<!-- 17 -->
 <section class="slide">
-  <p class="kicker">Impact, measurement and the main risk</p>
+  <p class="kicker">4 · Launch plan · how we will measure it, and the main risk</p>
   <h1 style="font-size:36px">How we will know it worked, and what could stop it</h1>
   <div class="grid2" style="grid-template-columns:1.1fr 1fr;gap:22px;margin-top:14px">
     <div>
@@ -429,12 +467,12 @@
       <div class="card"><h3>Honest limit</h3><p>BolBahi only knows what is said aloud. Cash that is never mentioned in the meeting cannot be caught by any ledger.</p></div>
     </div>
   </div>
-  <div class="foot"><span><b>BolBahi</b> · impact and risk</span><span>15 / 17</span></div>
+  <div class="foot"><span><b>BolBahi</b> · impact and risk</span><span>17 / 19</span></div>
 </section>
 
-<!-- 16 NEXT -->
+<!-- 18 -->
 <section class="slide dark">
-  <p class="kicker">Round 3 and beyond</p>
+  <p class="kicker">4 · Launch plan · what I will build next</p>
   <h1 style="font-size:40px;color:#fff">What I will build next</h1>
   <div class="grid3" style="margin-top:18px">
     <div class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)"><h3 style="color:#F4A300">A real phone line</h3><p style="color:#fff">A missed-call number on a telephony trial, with a live Hindi callback to a real phone.</p></div>
@@ -445,10 +483,10 @@
     <div class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)"><h3 style="color:#F4A300">Federation view</h3><p style="color:#fff">Cash-count mismatches and correction rates across groups, so problems surface in days, not at the annual audit.</p></div>
   </div>
   <p style="font-size:30px;font-weight:800;margin-top:34px;color:#fff">The meeting is already spoken. <span style="color:#F4A300">BolBahi makes it count.</span></p>
-  <div class="foot"><span><b>BolBahi</b> · next</span><span>16 / 17</span></div>
+  <div class="foot"><span><b>BolBahi</b> · next</span><span>18 / 19</span></div>
 </section>
 
-<!-- 17 SOURCES -->
+<!-- 19 -->
 <section class="slide">
   <p class="kicker">Sources</p>
   <h1 style="font-size:34px">Where the numbers come from</h1>
@@ -469,7 +507,7 @@
     <li>Browser speech recognition (Web Speech API) runs in Chrome and Edge; Twilio does not support calls within India. <a href="https://www.twilio.com/en-us/guidelines/in/voice">twilio.com</a></li>
   </ol>
   <p class="src" style="margin-top:10px;font-size:12.5px">Calculations by us: meetings per year (94.4 lakh × 26 to 52), loan per linked SHG (₹2.08 lakh crore ÷ 55.57 lakh), market sizes (groups × ₹600), and speech cost per meeting (estimated audio length and characters).</p>
-  <div class="foot"><span><b>BolBahi</b> · sources</span><span>17 / 17</span></div>
+  <div class="foot"><span><b>BolBahi</b> · sources</span><span>19 / 19</span></div>
 </section>
 
 </body>

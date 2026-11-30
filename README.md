@@ -10,7 +10,7 @@ BolBahi listens to the meeting on one shared phone, writes each entry itself, re
 
 **▶ Live demo: https://suryar999-bolbahi.hf.space** (Chrome or Edge). Every visitor gets a private demo group, already loaded with 12 members and their savings and loans.
 
-* **No microphone, or no Hindi?** The **Start here** guide opens on your first visit: **▶ Watch a guided meeting** plays a full 18-step meeting through the real app in about two minutes (attendance, savings, a same-name question, a correction, a loan with its objection window, the blind cash count, the seal).
+* **No microphone, or no Hindi?** The **Start here** guide opens on your first visit: **▶ Watch a guided meeting** plays a full 18-step meeting through the real app in about three minutes (attendance, savings, a same-name question, a correction, a loan with its objection window, the blind cash count, the seal).
 * **Want to speak?** Allow the microphone, hold the mic button (or Space) and say *"BolBahi, meeting shuru karo"*. Press **?** for lines to say or tap.
 * **Then check** the ✓ ledger chip (every entry, the words spoken, a voice receipt and its hash), **⚙ Settings → Simulate tampering** (the ledger points at the changed entry), and **📞 फ़ोन** (a missed call reads back one member's balance).
 
@@ -150,7 +150,7 @@ flowchart LR
 | [`bolbahi/speech.py`](bolbahi/speech.py) | Optional Sarvam speech-to-text and text-to-speech adapter |
 | [`bolbahi/app.py`](bolbahi/app.py) | HTTP API and static web app |
 | [`web/`](web/) | Voice-first PWA: meeting screen, ledger, member phone simulator |
-| [`tests/`](tests/) | 94 tests: numbers, parser, ledger integrity, full spoken conversations, and API isolation between visitors |
+| [`tests/`](tests/) | 95 tests: numbers, parser, ledger integrity, full spoken conversations, and API isolation between visitors |
 
 ### API
 
