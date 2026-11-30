@@ -8,7 +8,7 @@ BolBahi listens to the meeting on one shared phone, writes each entry itself, re
 
 > Built for the Scaler × Wispr Flow hackathon *India Runs on Voice*, track **Livelihoods and small business**.
 
-**▶ Live demo: https://suryar999-bolbahi.hf.space** (Chrome or Edge). Every visitor gets a private demo group, already loaded with 12 members and their savings and loans.
+**▶ Live demo: https://suryar999-bolbahi.hf.space** (Chrome or Edge) · **Code:** https://github.com/creative-coder-2006/bolbahi · **Pitch deck:** [docs/BolBahi-Pitch-Deck.pdf](docs/BolBahi-Pitch-Deck.pdf). Every visitor gets a private demo group, already loaded with 12 members and their savings and loans.
 
 * **No microphone, or no Hindi?** The **Start here** guide opens on your first visit: **▶ Watch a guided meeting** plays a full 18-step meeting through the real app in about three minutes (attendance, savings, a same-name question, a correction, a loan with its objection window, the blind cash count, the seal).
 * **Want to speak?** Allow the microphone, hold the mic button (or Space) and say *"BolBahi, meeting shuru karo"*. Press **?** for lines to say or tap.
