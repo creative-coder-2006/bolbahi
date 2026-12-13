@@ -1,15 +1,16 @@
 .venv/
+.venv-tts/
 __pycache__/
 *.pyc
-.pytest_cache/
-data/
-*.sqlite3*
+node_modules/
+dist/
+cdk.out/
 .env
-.claude/
-.DS_Store
-Thumbs.db
-
-# demo video production (personal photo, renders, voice files)
-video/assets/
-video/work/
-video/out/
+*.local
+.pytest_cache/
+models/
+tmp/
+infra/outputs-*.json
+infra/.last-build
+.claude/settings.local.json
+backend/static/
